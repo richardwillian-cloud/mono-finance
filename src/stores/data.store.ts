@@ -11,7 +11,7 @@ import type {
   Budget,
   Category,
   Profile,
-  ProfilePatch,
+  ProfilePatch,d
   RecurringInput,
   RecurringRule,
   Transaction,
