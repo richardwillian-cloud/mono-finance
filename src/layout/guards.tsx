@@ -1,6 +1,8 @@
 import { useEffect } from 'react'
 import { Navigate, Outlet, useLocation } from 'react-router-dom'
+import { Button } from '@/components/ui/Button'
 import { ErrorState } from '@/components/ui/Feedback'
+import { supabase } from '@/lib/supabase'
 import { FullScreenLoader } from '@/components/ui/Spinner'
 import { useAuthStore } from '@/stores/auth.store'
 import { useDataStore } from '@/stores/data.store'
@@ -41,13 +43,19 @@ export function DataGate({ requireOnboarded }: { requireOnboarded: boolean }) {
   if (status === 'error') {
     return (
       <div className="grid min-h-dvh place-items-center bg-base">
-        <ErrorState
-          message={error ?? 'Tente novamente em instantes.'}
-          onRetry={() => {
-            useDataStore.getState().reset()
-            void load(user)
-          }}
-        />
+        <div className="flex flex-col items-center">
+          <ErrorState
+            message={error ?? 'Tente novamente em instantes.'}
+            onRetry={() => {
+              useDataStore.getState().reset()
+              void load(user)
+            }}
+          />
+          {/* saída sempre disponível: nunca deixa a pessoa presa nesta tela */}
+          <Button variant="ghost" onClick={() => void supabase.auth.signOut({ scope: 'local' })}>
+            Sair e entrar de novo
+          </Button>
+        </div>
       </div>
     )
   }

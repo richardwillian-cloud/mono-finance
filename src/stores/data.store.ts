@@ -1,5 +1,6 @@
 import type { User } from '@supabase/supabase-js'
 import { create } from 'zustand'
+import { supabase } from '@/lib/supabase'
 import * as budgetsApi from '@/services/budgets.service'
 import * as categoriesApi from '@/services/categories.service'
 import { errorText } from '@/services/errors'
@@ -91,6 +92,18 @@ export const useDataStore = create<DataState>((set, get) => ({
 
     loading = (async () => {
       try {
+        // Confere no servidor se a sessão ainda é válida. Se o usuário foi apagado (ou a sessão
+        // revogada), o navegador continua com um "login fantasma": encerramos e voltamos ao login.
+        const { error: sessionError } = await supabase.auth.getUser()
+        if (
+          sessionError &&
+          (sessionError.status === 401 || sessionError.status === 403 || sessionError.code === 'user_not_found')
+        ) {
+          await supabase.auth.signOut({ scope: 'local' })
+          toast.info('Sua sessão expirou', 'Entre novamente para continuar.')
+          return
+        }
+
         const metaName = typeof user.user_metadata?.name === 'string' ? user.user_metadata.name : ''
         const fallbackName = metaName || (user.email ?? '').split('@')[0] || 'Usuário'
 
