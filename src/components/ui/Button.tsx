@@ -14,18 +14,16 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variants: Record<Variant, string> = {
-  primary:
-    'bg-brand text-white hover:bg-brand-strong shadow-[0_6px_18px_-8px_rgb(52_120_246_/_0.9)] disabled:bg-brand/40',
-  secondary: 'bg-elevated text-fg border border-line-strong hover:bg-[#1e2a40] disabled:opacity-50',
-  ghost: 'text-muted hover:text-fg hover:bg-white/5 disabled:opacity-50',
-  danger:
-    'bg-expense/15 text-expense border border-expense/30 hover:bg-expense/25 disabled:opacity-50',
+  primary: 'bg-brand text-white hover:bg-brand-strong disabled:bg-brand/40',
+  secondary: 'border border-line-strong bg-transparent text-fg hover:bg-white/5 disabled:opacity-50',
+  ghost: 'text-muted hover:bg-white/5 hover:text-fg disabled:opacity-50',
+  danger: 'border border-expense/40 bg-transparent text-expense hover:bg-expense/10 disabled:opacity-50',
 }
 
 const sizes: Record<Size, string> = {
   sm: 'h-9 px-3 text-sm gap-1.5',
   md: 'h-11 px-4 text-sm gap-2',
-  lg: 'h-12 px-5 text-base gap-2',
+  lg: 'h-12 px-5 text-[1rem] gap-2',
 }
 
 export function Button({
@@ -46,7 +44,7 @@ export function Button({
       disabled={disabled || loading}
       aria-busy={loading || undefined}
       className={cn(
-        'inline-flex select-none items-center justify-center whitespace-nowrap rounded-xl font-medium transition active:scale-[0.98]',
+        'inline-flex select-none items-center justify-center whitespace-nowrap rounded-lg font-medium transition-colors active:opacity-90',
         variants[variant],
         sizes[size],
         fullWidth && 'w-full',
@@ -73,7 +71,7 @@ export function IconButton({
       aria-label={label}
       title={label}
       className={cn(
-        'inline-flex size-10 items-center justify-center rounded-lg text-muted transition hover:bg-white/8 hover:text-fg active:scale-95 disabled:opacity-40',
+        'inline-flex size-10 items-center justify-center rounded-lg text-muted transition-colors hover:bg-white/8 hover:text-fg disabled:opacity-40',
         className,
       )}
       {...rest}

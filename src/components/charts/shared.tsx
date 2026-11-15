@@ -2,8 +2,8 @@ import type { CurrencyCode } from '@/types'
 import { formatMoney } from '@/utils/money'
 
 export const COLORS = {
-  income: '#2ECC8F',
-  expense: '#F0596B',
+  income: '#3FB984',
+  expense: '#E8606B',
   brand: '#3478F6',
   grid: 'rgba(255,255,255,0.06)',
   axis: '#8995A8',
@@ -37,7 +37,7 @@ export function ChartTooltip({
 }) {
   if (!active || !payload || payload.length === 0) return null
   return (
-    <div className="min-w-36 rounded-xl border border-line-strong bg-elevated px-3 py-2.5 text-xs shadow-pop">
+    <div className="min-w-36 rounded-lg border border-line-strong bg-elevated px-3 py-2.5 text-xs shadow-pop">
       {label !== undefined && label !== '' && <p className="mb-1.5 font-medium text-fg">{label}</p>}
       <ul className="space-y-1">
         {payload.map((p) => (

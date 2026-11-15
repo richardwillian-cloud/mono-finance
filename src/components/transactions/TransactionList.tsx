@@ -1,6 +1,6 @@
 import { CheckCircle2, Pencil, Repeat, Trash2 } from 'lucide-react'
 import { memo } from 'react'
-import { Badge, CategoryDot } from '@/components/ui/Display'
+import { Badge } from '@/components/ui/Display'
 import { IconButton } from '@/components/ui/Button'
 import { PAYMENT_METHOD_LABELS } from '@/data/constants'
 import { useMoney } from '@/hooks/useFinance'
@@ -71,15 +71,12 @@ const Row = memo(function Row({ t, category }: { t: Transaction; category?: Cate
         </button>
       </td>
       <td className="px-3 py-3 text-sm text-muted">
-        <span className="inline-flex items-center gap-2">
-          {category && <CategoryDot color={category.color} />}
-          {category?.name ?? '—'}
-        </span>
+        {category?.name ?? '—'}
       </td>
       <td className="num whitespace-nowrap px-3 py-3 text-sm text-muted">{formatDateBR(t.date)}</td>
       <td className="whitespace-nowrap px-3 py-3 text-sm text-muted">{PAYMENT_METHOD_LABELS[t.payment_method]}</td>
       <td className="px-3 py-3">
-        {t.status === 'pending' ? <Badge tone="warn">Pendente</Badge> : <Badge>Concluída</Badge>}
+        {t.status === 'pending' ? <Badge tone="warn">Pendente</Badge> : <span className="text-sm text-muted">Concluída</span>}
       </td>
       <td className="px-3 py-3 text-right">
         <Amount t={t} />
@@ -107,11 +104,6 @@ const Card = memo(function Card({ t, category }: { t: Transaction; category?: Ca
         }}
         className="flex w-full items-start gap-3 px-4 py-3.5 text-left transition active:bg-white/5"
       >
-        <span
-          aria-hidden
-          className="mt-1.5 size-2.5 shrink-0 rounded-full"
-          style={{ backgroundColor: category?.color ?? '#8995A8' }}
-        />
         <div className="min-w-0 flex-1">
           <p className="flex items-center gap-1.5 font-medium">
             <span className="truncate">{t.description}</span>
@@ -184,13 +176,6 @@ export function CompactTransactionList({ transactions, categoriesById }: ListPro
               onClick={() => openDetail(t)}
               className="flex w-full items-center gap-3 px-5 py-3 text-left transition hover:bg-white/[0.035]"
             >
-              <span
-                aria-hidden
-                className="grid size-9 shrink-0 place-items-center rounded-xl"
-                style={{ backgroundColor: `${category?.color ?? '#8995A8'}22` }}
-              >
-                <span className="size-2.5 rounded-full" style={{ backgroundColor: category?.color ?? '#8995A8' }} />
-              </span>
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-sm font-medium">{t.description}</span>
                 <span className="block truncate text-xs text-muted">

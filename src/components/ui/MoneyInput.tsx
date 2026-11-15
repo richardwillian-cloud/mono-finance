@@ -95,7 +95,7 @@ export function MoneyInput({
           onBlur={onBlur}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${fid}-error` : hint ? `${fid}-hint` : undefined}
-          className={cn(controlClass(error), 'num pl-[3.4rem] text-base font-medium')}
+          className={cn(controlClass(error), 'num pl-[3.4rem] text-[1rem] font-medium')}
         />
       </div>
       {allowNegative && (
@@ -104,7 +104,7 @@ export function MoneyInput({
             type="button"
             onClick={() => setSign(false)}
             aria-pressed={!negative}
-            className={cn('rounded-md px-3 py-1.5 transition', !negative ? 'bg-income/20 text-income' : 'text-muted hover:text-fg')}
+            className={cn('rounded-md px-3 py-2 transition-colors', !negative ? 'bg-elevated text-fg' : 'text-muted hover:text-fg')}
           >
             Positivo
           </button>
@@ -112,7 +112,7 @@ export function MoneyInput({
             type="button"
             onClick={() => setSign(true)}
             aria-pressed={negative}
-            className={cn('rounded-md px-3 py-1.5 transition', negative ? 'bg-expense/20 text-expense' : 'text-muted hover:text-fg')}
+            className={cn('rounded-md px-3 py-2 transition-colors', negative ? 'bg-elevated text-fg' : 'text-muted hover:text-fg')}
           >
             Negativo (no vermelho)
           </button>

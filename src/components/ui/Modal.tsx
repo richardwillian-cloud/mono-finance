@@ -54,7 +54,7 @@ export function Modal({ open, onClose, title, description, children, footer, siz
       )}
     >
       {open && (
-        <div className="flex max-h-[92dvh] flex-col rounded-2xl border border-line-strong bg-surface shadow-pop max-sm:rounded-b-none">
+        <div className="flex max-h-[92dvh] flex-col rounded-xl border border-line-strong bg-surface shadow-pop max-sm:rounded-b-none">
           <header className="flex items-start justify-between gap-4 border-b border-line px-5 py-4">
             <div>
               <h2 id="modal-title" className="text-lg font-semibold tracking-tight">

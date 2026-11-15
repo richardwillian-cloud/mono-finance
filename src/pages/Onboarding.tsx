@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { ArrowLeft, ArrowRight, Check, Rocket } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check } from 'lucide-react'
 import { useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { useNavigate } from 'react-router-dom'
@@ -52,7 +52,6 @@ export default function Onboarding() {
     },
   })
   const currency = watch('currency')
-  const name = watch('name')
 
   async function next() {
     if (await trigger(STEP_FIELDS[step])) setStep((s) => s + 1)
@@ -70,7 +69,7 @@ export default function Onboarding() {
         default_payment_method: values.default_payment_method,
         onboarded: true,
       })
-      toast.success(`Tudo pronto, ${values.name.split(' ')[0]}!`, 'Cadastre sua primeira receita ou despesa para começar.')
+      toast.success('Configuração concluída', 'Cadastre sua primeira receita ou despesa para começar.')
       navigate('/', { replace: true })
     } catch (err) {
       toast.error('Não foi possível salvar', errorText(err))
@@ -82,9 +81,8 @@ export default function Onboarding() {
   const last = step === STEPS.length - 1
 
   return (
-    <div className="relative grid min-h-dvh place-items-center overflow-hidden px-4 py-10">
-      <div aria-hidden className="pointer-events-none absolute -top-40 left-1/2 size-[36rem] -translate-x-1/2 rounded-full bg-brand/15 blur-[130px]" />
-      <div className="relative w-full max-w-lg animate-fade-in">
+    <div className="grid min-h-dvh place-items-center px-4 py-10">
+      <div className="w-full max-w-lg">
         <div className="mb-8 flex items-center justify-between">
           <Logo />
           <p className="text-sm text-muted">
@@ -111,7 +109,6 @@ export default function Onboarding() {
           }}
         >
           <h1 className="text-xl font-semibold tracking-tight">
-            {step === 0 && name ? `Olá, ${name.split(' ')[0]}! ` : ''}
             {STEPS[step].title}
           </h1>
           <p className="mt-1.5 text-sm leading-relaxed text-muted">{STEPS[step].text}</p>
@@ -211,7 +208,7 @@ export default function Onboarding() {
             {/* "key" diferente: sem isso o React reaproveita o mesmo <button> e o clique em
                 "Continuar" viraria um envio do formulário (pulando o último passo). */}
             {last ? (
-              <Button key="finish" type="submit" size="lg" loading={saving} icon={<Rocket className="size-4" />}>
+              <Button key="finish" type="submit" size="lg" loading={saving}>
                 Começar a usar
               </Button>
             ) : (

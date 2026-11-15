@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { CATEGORY_COLORS, CURRENCY_CODES, FREQUENCIES, PAYMENT_METHODS } from '@/data/constants'
+import { CURRENCY_CODES, FREQUENCIES, PAYMENT_METHODS } from '@/data/constants'
 import { isValidISO } from '@/utils/date'
 import { MAX_CENTS } from '@/utils/money'
 
@@ -102,7 +102,6 @@ export type TransactionValues = z.infer<typeof transactionSchema>
 // ---------------------------------------------------------------- categorias
 export const categorySchema = z.object({
   name: z.string().trim().min(2, 'Dê um nome com pelo menos 2 letras.').max(30, 'Use no máximo 30 caracteres.'),
-  color: z.enum(CATEGORY_COLORS, { error: 'Escolha uma cor.' }),
 })
 export type CategoryValues = z.infer<typeof categorySchema>
 

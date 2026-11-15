@@ -1,5 +1,4 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { MailCheck } from 'lucide-react'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Link } from 'react-router-dom'
@@ -32,10 +31,7 @@ export default function ForgotPassword() {
   if (sentTo) {
     return (
       <AuthLayout title="Verifique seu e-mail">
-        <div className="rounded-2xl border border-line-strong bg-surface p-6 text-center">
-          <div className="mx-auto mb-4 grid size-14 place-items-center rounded-2xl bg-brand/15 text-brand">
-            <MailCheck className="size-7" />
-          </div>
+        <div className="surface-card p-6">
           <p className="text-sm leading-relaxed text-muted">
             Se existir uma conta com <strong className="text-fg">{sentTo}</strong>, enviamos um link para criar uma
             nova senha. O link expira em pouco tempo; confira também a caixa de spam.

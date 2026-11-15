@@ -7,37 +7,13 @@ import { Card } from '@/components/ui/Display'
 import { EmptyState } from '@/components/ui/Feedback'
 import { Input, Select } from '@/components/ui/Field'
 import { Modal } from '@/components/ui/Modal'
-import { CATEGORY_COLORS } from '@/data/constants'
 import { categorySchema, type CategoryValues } from '@/schemas'
 import { errorText } from '@/services/errors'
 import { useDataStore } from '@/stores/data.store'
 import { toast } from '@/stores/ui.store'
 import type { Category, TransactionType } from '@/types'
-import { cn } from '@/utils/cn'
 
 const FORM_ID = 'category-form'
-
-function ColorPicker({ value, onChange }: { value: string; onChange: (c: string) => void }) {
-  return (
-    <div role="radiogroup" aria-label="Cor da categoria" className="flex flex-wrap gap-2">
-      {CATEGORY_COLORS.map((c) => (
-        <button
-          key={c}
-          type="button"
-          role="radio"
-          aria-checked={value === c}
-          aria-label={`Cor ${c}`}
-          onClick={() => onChange(c)}
-          className={cn(
-            'size-9 rounded-full border-2 transition active:scale-90',
-            value === c ? 'border-white' : 'border-transparent opacity-80 hover:opacity-100',
-          )}
-          style={{ backgroundColor: c }}
-        />
-      ))}
-    </div>
-  )
-}
 
 function CategoryForm({
   type,
@@ -52,21 +28,20 @@ function CategoryForm({
 }) {
   const addCategory = useDataStore((s) => s.addCategory)
   const editCategory = useDataStore((s) => s.editCategory)
-  const [color, setColor] = useState<string>(editing?.color ?? CATEGORY_COLORS[2])
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm<CategoryValues>({
     resolver: zodResolver(categorySchema),
-    defaultValues: { name: editing?.name ?? '', color: (editing?.color as CategoryValues['color']) ?? CATEGORY_COLORS[2] },
+    defaultValues: { name: editing?.name ?? '' },
   })
 
   async function onSubmit(values: CategoryValues) {
     onSavingChange(true)
     try {
-      if (editing) await editCategory(editing.id, { name: values.name, color })
-      else await addCategory({ name: values.name, type, color })
+      if (editing) await editCategory(editing.id, { name: values.name })
+      else await addCategory({ name: values.name, type, color: '#8995A8' })
       toast.success(editing ? 'Categoria atualizada' : 'Categoria criada')
       onSaved()
     } catch (err) {
@@ -86,10 +61,6 @@ function CategoryForm({
         error={errors.name?.message}
         {...register('name')}
       />
-      <div className="space-y-2">
-        <p className="text-sm font-medium">Cor</p>
-        <ColorPicker value={color} onChange={setColor} />
-      </div>
     </form>
   )
 }
@@ -171,7 +142,6 @@ export function CategoryManager({ type }: { type: TransactionType }) {
           <ul>
             {list.map((c) => (
               <li key={c.id} className="flex items-center gap-3 border-t border-line px-5 py-3 first:border-0">
-                <span aria-hidden className="size-3.5 shrink-0 rounded-full" style={{ backgroundColor: c.color }} />
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-medium">{c.name}</p>
                   <p className="text-xs text-muted">
@@ -252,7 +222,7 @@ export function CategoryManager({ type }: { type: TransactionType }) {
             </p>
             {inUse > 0 &&
               (alternatives.length === 0 ? (
-                <p className="rounded-xl border border-warn/30 bg-warn/10 p-3 text-warn">
+                <p className="rounded-lg border border-warn/40 p-3 text-warn">
                   Ela tem {inUse} lançamento(s) e é a única categoria de {noun}. Crie outra categoria antes para poder
                   mover esses lançamentos.
                 </p>

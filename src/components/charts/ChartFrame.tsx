@@ -5,7 +5,6 @@ import { Skeleton } from '@/components/ui/Spinner'
 /** Gráficos são carregados sob demanda (a biblioteca de gráficos é a parte mais pesada do app). */
 export const IncomeExpenseChart = lazy(() => import('./IncomeExpenseChart'))
 export const BalanceChart = lazy(() => import('./BalanceChart'))
-export const CategoryDonut = lazy(() => import('./CategoryDonut'))
 export const MonthlyHistoryChart = lazy(() => import('./MonthlyHistoryChart'))
 
 export function ChartFrame({

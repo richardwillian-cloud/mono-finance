@@ -25,7 +25,7 @@ export function ToastHost() {
           <div
             key={t.id}
             role={t.kind === 'error' ? 'alert' : 'status'}
-            className="pointer-events-auto flex w-full max-w-sm animate-pop-in items-start gap-3 rounded-xl border border-line-strong bg-elevated p-3.5 shadow-pop"
+            className="pointer-events-auto flex w-full max-w-sm animate-pop-in items-start gap-3 rounded-lg border border-line-strong bg-elevated p-3.5 shadow-pop"
           >
             <Icon className={cn('mt-0.5 size-5 shrink-0', color)} />
             <div className="min-w-0 flex-1">
@@ -88,10 +88,10 @@ export function EmptyState({
 }) {
   return (
     <div className={cn('flex flex-col items-center px-6 py-12 text-center', className)}>
-      <div className="mb-4 grid size-14 place-items-center rounded-2xl border border-line-strong bg-elevated text-brand">
+      <div aria-hidden className="mb-3 text-muted [&>svg]:size-7">
         {icon}
       </div>
-      <h3 className="text-base font-semibold">{title}</h3>
+      <h3 className="text-[1rem] font-semibold">{title}</h3>
       {description && <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-muted">{description}</p>}
       {action && <div className="mt-5">{action}</div>}
     </div>
@@ -102,10 +102,8 @@ export function ErrorState({ message, onRetry }: { message: string; onRetry?: ()
   const [busy, setBusy] = useState(false)
   return (
     <div role="alert" className="flex flex-col items-center px-6 py-12 text-center">
-      <div className="mb-4 grid size-14 place-items-center rounded-2xl border border-expense/30 bg-expense/10 text-expense">
-        <AlertCircle className="size-6" />
-      </div>
-      <h3 className="text-base font-semibold">Não foi possível carregar</h3>
+      <AlertCircle aria-hidden className="mb-3 size-7 text-expense" />
+      <h3 className="text-[1rem] font-semibold">Não foi possível carregar</h3>
       <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-muted">{message}</p>
       {onRetry && (
         <Button

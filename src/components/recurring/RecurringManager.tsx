@@ -185,7 +185,7 @@ function RecurringForm({
         control={control}
         name="active"
         render={({ field }) => (
-          <div className="flex items-center justify-between rounded-xl border border-line-strong p-3.5">
+          <div className="flex items-center justify-between rounded-lg border border-line-strong p-3.5">
             <div>
               <p className="text-sm font-medium">Recorrência ativa</p>
               <p className="text-xs text-muted">Desative para pausar sem apagar.</p>

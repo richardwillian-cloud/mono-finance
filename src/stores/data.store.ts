@@ -11,7 +11,7 @@ import type {
   Budget,
   Category,
   Profile,
-  ProfilePatch,d
+  ProfilePatch,
   RecurringInput,
   RecurringRule,
   Transaction,
@@ -45,7 +45,7 @@ interface DataState {
   removeTransaction: (id: string) => Promise<void>
 
   addCategory: (input: { name: string; type: TransactionType; color: string }) => Promise<Category>
-  editCategory: (id: string, patch: { name: string; color: string }) => Promise<Category>
+  editCategory: (id: string, patch: { name: string }) => Promise<Category>
   removeCategory: (id: string, reassignTo?: string) => Promise<void>
 
   saveBudget: (categoryId: string, limitCents: number) => Promise<void>

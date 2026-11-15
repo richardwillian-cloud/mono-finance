@@ -85,7 +85,7 @@ function ProfileSection() {
           </Select>
         </div>
         {currencyChanged && (
-          <p className="-mt-2 rounded-xl border border-warn/30 bg-warn/10 p-3 text-xs leading-relaxed text-warn">
+          <p className="-mt-2 rounded-lg border border-warn/40 p-3 text-xs leading-relaxed text-warn">
             Atenção: trocar a moeda só muda o símbolo e a formatação. Os valores já cadastrados NÃO são convertidos.
           </p>
         )}

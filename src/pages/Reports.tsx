@@ -3,7 +3,6 @@ import { useMemo, useState } from 'react'
 import { PeriodFilter } from '@/components/PeriodFilter'
 import {
   BalanceChart,
-  CategoryDonut,
   ChartFrame,
   IncomeExpenseChart,
   MonthlyHistoryChart,
@@ -141,30 +140,24 @@ export default function Reports() {
 
       <section className="grid gap-4 lg:grid-cols-2">
         <Card>
-          <CardHeader title="Receitas versus despesas" subtitle={f.granularity === 'day' ? 'Por dia' : 'Por mês'} />
+          <CardHeader title={`Receitas e despesas por ${f.granularity === 'day' ? 'dia' : 'mês'}`} subtitle={period.label} />
           <ChartFrame empty={!hasPeriodData} emptyText="Nenhuma movimentação concluída neste período.">
             <IncomeExpenseChart data={f.series} currency={currency} />
           </ChartFrame>
         </Card>
         <Card>
-          <CardHeader title="Evolução financeira" subtitle="Saldo acumulado" />
+          <CardHeader title="Saldo ao fim de cada período" subtitle="Inclui o saldo inicial" />
           <ChartFrame empty={!f.hasTransactions} emptyText="Registre movimentações para acompanhar a evolução.">
             <BalanceChart data={f.series} currency={currency} />
           </ChartFrame>
         </Card>
       </section>
 
-      <section className="grid gap-4 lg:grid-cols-3">
-        <Card className="lg:col-span-2">
-          <CardHeader title="Resultado líquido por mês" subtitle="Últimos 12 meses" />
+      <section>
+        <Card>
+          <CardHeader title="Receitas e despesas nos últimos 12 meses" subtitle="Não muda com o filtro de período" />
           <ChartFrame empty={!hasHistory} emptyText="Sem movimentações concluídas nos últimos 12 meses.">
             <MonthlyHistoryChart data={f.history} currency={currency} />
-          </ChartFrame>
-        </Card>
-        <Card>
-          <CardHeader title="Distribuição de gastos" subtitle="Despesas por categoria" />
-          <ChartFrame empty={f.expenseBreakdown.length === 0} emptyText="Sem despesas concluídas neste período.">
-            <CategoryDonut slices={f.expenseBreakdown} currency={currency} centerLabel="Despesas" />
           </ChartFrame>
         </Card>
       </section>
@@ -172,8 +165,8 @@ export default function Reports() {
       <section className="grid gap-4 lg:grid-cols-2">
         {(
           [
-            { title: 'Categorias de despesa mais utilizadas', slices: f.expenseBreakdown, tone: 'text-expense' },
-            { title: 'Categorias de receita mais utilizadas', slices: f.incomeBreakdown, tone: 'text-income' },
+            { title: 'Despesas por categoria', slices: f.expenseBreakdown, tone: 'text-expense' },
+            { title: 'Receitas por categoria', slices: f.incomeBreakdown, tone: 'text-income' },
           ] as const
         ).map(({ title, slices, tone }) => (
           <Card key={title}>
@@ -195,10 +188,7 @@ export default function Reports() {
                     {slices.map((c) => (
                       <tr key={c.categoryId} className="border-t border-line">
                         <td className="py-2.5">
-                          <span className="flex items-center gap-2">
-                            <span aria-hidden className="size-2.5 rounded-full" style={{ backgroundColor: c.color }} />
-                            {c.name}
-                          </span>
+                          {c.name}
                         </td>
                         <td className="num py-2.5 text-right text-muted">{c.count}</td>
                         <td className={`num py-2.5 text-right font-medium ${tone}`}>{money(c.total)}</td>

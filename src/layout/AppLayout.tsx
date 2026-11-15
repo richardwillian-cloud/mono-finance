@@ -26,7 +26,7 @@ import { toast } from '@/stores/ui.store'
 import { cn } from '@/utils/cn'
 
 const NAV = [
-  { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
+  { to: '/', label: 'Visão geral', icon: LayoutDashboard, end: true },
   { to: '/transacoes', label: 'Transações', icon: ArrowLeftRight },
   { to: '/receitas', label: 'Receitas', icon: TrendingUp },
   { to: '/despesas', label: 'Despesas', icon: TrendingDown },
@@ -34,6 +34,27 @@ const NAV = [
   { to: '/relatorios', label: 'Relatórios', icon: BarChart3 },
   { to: '/configuracoes', label: 'Configurações', icon: Settings },
 ] as const
+
+const bottomItem = 'flex h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-medium'
+
+function BottomLink({
+  to,
+  label,
+  icon: Icon,
+  end,
+}: {
+  to: string
+  label: string
+  icon: typeof Menu
+  end?: boolean
+}) {
+  return (
+    <NavLink to={to} end={end} className={({ isActive }) => cn(bottomItem, isActive ? 'text-fg' : 'text-muted')}>
+      <Icon className="size-5" />
+      {label}
+    </NavLink>
+  )
+}
 
 function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const navigate = useNavigate()
@@ -80,15 +101,14 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
             onClick={onNavigate}
             className={({ isActive }) =>
               cn(
-                'group relative flex h-11 items-center gap-3 rounded-xl px-3 text-sm font-medium transition',
-                isActive ? 'bg-brand/14 text-fg' : 'text-muted hover:bg-white/5 hover:text-fg',
+                'flex h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium transition',
+                isActive ? 'bg-elevated text-fg' : 'text-muted hover:bg-white/5 hover:text-fg',
               )
             }
           >
-            {({ isActive }) => (
+            {() => (
               <>
-                {isActive && <span aria-hidden className="absolute -left-4 h-5 w-1 rounded-r-full bg-brand" />}
-                <Icon className={cn('size-[1.15rem]', isActive && 'text-brand')} />
+                <Icon className="size-[1.15rem]" />
                 {label}
               </>
             )}
@@ -96,14 +116,8 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
         ))}
       </nav>
 
-      <div className="rounded-xl border border-line bg-base/50 p-3">
+      <div className="rounded-lg border border-line p-3">
         <div className="flex items-center gap-3">
-          <div
-            aria-hidden
-            className="grid size-9 shrink-0 place-items-center rounded-full bg-brand/20 text-sm font-semibold text-brand"
-          >
-            {(name ?? user?.email ?? '?').charAt(0).toUpperCase()}
-          </div>
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-medium">{name || 'Minha conta'}</p>
             <p className="truncate text-xs text-muted">{user?.email}</p>
@@ -172,14 +186,8 @@ export function AppLayout() {
       </aside>
 
       {/* Barra superior (celular/tablet) */}
-      <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-line bg-base/85 px-3 backdrop-blur lg:hidden">
-        <IconButton label="Abrir menu" onClick={() => setMenuOpen(true)}>
-          <Menu className="size-5" />
-        </IconButton>
+      <header className="sticky top-0 z-20 flex h-14 items-center border-b border-line bg-base px-4 lg:hidden">
         <Logo className="scale-90" />
-        <IconButton label="Nova transação" onClick={() => openNew()} className="text-brand">
-          <Plus className="size-5" />
-        </IconButton>
       </header>
 
       <MobileDrawer open={menuOpen} onClose={() => setMenuOpen(false)}>
@@ -190,22 +198,30 @@ export function AppLayout() {
         id="conteudo"
         ref={mainRef}
         tabIndex={-1}
-        className="mx-auto w-full max-w-[1280px] px-4 pb-28 pt-6 outline-none sm:px-6 lg:px-8 lg:pb-12 lg:pt-8"
+        className="mx-auto w-full max-w-[1280px] px-4 pb-24 pt-6 outline-none sm:px-6 lg:px-8 lg:pb-12 lg:pt-8"
       >
         <div key={pathname} className="animate-fade-in">
           <Outlet />
         </div>
       </main>
 
-      {/* Botão flutuante (celular) */}
-      <button
-        type="button"
-        onClick={() => openNew()}
-        aria-label="Nova transação"
-        className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-5 z-20 grid size-14 place-items-center rounded-full bg-brand text-white shadow-[0_12px_30px_-8px_rgb(52_120_246_/_0.8)] transition active:scale-95 lg:hidden"
+      {/* Navegação inferior (celular/tablet) */}
+      <nav
+        aria-label="Navegação rápida"
+        className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] lg:hidden"
       >
-        <Plus className="size-6" />
-      </button>
+        <BottomLink to="/" label="Início" icon={LayoutDashboard} end />
+        <BottomLink to="/transacoes" label="Transações" icon={ArrowLeftRight} />
+        <button type="button" onClick={() => openNew()} className={cn(bottomItem, 'text-brand')}>
+          <Plus className="size-5" />
+          Nova
+        </button>
+        <BottomLink to="/orcamentos" label="Orçamentos" icon={PiggyBank} />
+        <button type="button" onClick={() => setMenuOpen(true)} className={cn(bottomItem, 'text-muted')}>
+          <Menu className="size-5" />
+          Menu
+        </button>
+      </nav>
 
       <TransactionEditor />
       <TransactionDetail />

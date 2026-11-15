@@ -1,6 +1,6 @@
 import { CheckCircle2, Pencil, Repeat, Trash2 } from 'lucide-react'
 import type { ReactNode } from 'react'
-import { Badge, CategoryDot } from '@/components/ui/Display'
+import { Badge } from '@/components/ui/Display'
 import { Button } from '@/components/ui/Button'
 import { Modal } from '@/components/ui/Modal'
 import { PAYMENT_METHOD_LABELS, STATUS_LABELS, TYPE_LABELS } from '@/data/constants'
@@ -81,10 +81,7 @@ export function TransactionDetail() {
           </div>
           <dl>
             <Row label="Categoria">
-              <span className="inline-flex items-center gap-2">
-                {category && <CategoryDot color={category.color} />}
-                {category?.name ?? 'Sem categoria'}
-              </span>
+              {category?.name ?? 'Sem categoria'}
             </Row>
             <Row label="Data">
               {formatDateBR(t.date)} <span className="font-normal text-muted">({formatWeekday(t.date)})</span>

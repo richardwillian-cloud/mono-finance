@@ -31,7 +31,7 @@ export default function Login() {
   }
 
   return (
-    <AuthLayout title="Bem-vindo de volta" subtitle="Entre na sua conta para ver como estão suas finanças.">
+    <AuthLayout title="Entrar" subtitle="Use o e-mail e a senha da sua conta.">
       <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
         <FormAlert message={error} />
         <Input

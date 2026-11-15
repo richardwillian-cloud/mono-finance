@@ -3,6 +3,7 @@
 @theme {
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
+  /* Paleta base definida para o produto */
   --color-base: #080b12;
   --color-surface: #101622;
   --color-elevated: #182234;
@@ -10,23 +11,26 @@
   --color-brand-strong: #2a64d6;
   --color-fg: #e8edf5;
   --color-muted: #8995a8;
-  --color-income: #2ecc8f;
-  --color-expense: #f0596b;
-  --color-warn: #f5b544;
+
+  /* Semânticas: só aparecem para dizer "entrou", "saiu" ou "atenção" */
+  --color-income: #3fb984;
+  --color-expense: #e8606b;
+  --color-warn: #d9a441;
+
   --color-line: rgb(255 255 255 / 0.08);
   --color-line-strong: rgb(255 255 255 / 0.14);
 
-  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 8px 24px -12px rgb(0 0 0 / 0.6);
-  --shadow-pop: 0 24px 60px -12px rgb(0 0 0 / 0.7);
+  /* Sem brilho nem sombra decorativa: só uma sombra curta para o que flutua (modais, balões) */
+  --shadow-pop: 0 8px 24px rgb(0 0 0 / 0.45);
 
-  --animate-fade-in: fade-in 0.28s ease-out both;
-  --animate-pop-in: pop-in 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  --animate-slide-up: slide-up 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-fade-in: fade-in 0.2s ease-out both;
+  --animate-pop-in: pop-in 0.16s ease-out both;
+  --animate-slide-up: slide-up 0.22s ease-out both;
 
   @keyframes fade-in {
     from {
       opacity: 0;
-      transform: translateY(6px);
+      transform: translateY(4px);
     }
     to {
       opacity: 1;
@@ -36,7 +40,7 @@
   @keyframes pop-in {
     from {
       opacity: 0;
-      transform: scale(0.97);
+      transform: scale(0.98);
     }
     to {
       opacity: 1;
@@ -59,13 +63,17 @@
   html {
     color-scheme: dark;
     -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    /* sem atraso nem zoom por toque duplo; o zoom por pinça continua liberado (acessibilidade) */
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
   }
   body {
     margin: 0;
     background: var(--color-base);
     color: var(--color-fg);
     font-family: var(--font-sans);
-    font-feature-settings: 'cv11', 'ss01';
+    font-feature-settings: 'cv11';
     -webkit-font-smoothing: antialiased;
     min-height: 100dvh;
   }
@@ -94,7 +102,6 @@
     background: var(--color-elevated);
     color: var(--color-fg);
   }
-  /* barras de rolagem discretas */
   * {
     scrollbar-width: thin;
     scrollbar-color: rgb(255 255 255 / 0.15) transparent;
@@ -104,14 +111,26 @@
 @layer components {
   .num {
     font-variant-numeric: tabular-nums;
-    letter-spacing: -0.01em;
   }
   .surface-card {
     min-width: 0; /* itens de grid/flex podem encolher: evita rolagem horizontal da página */
     background: var(--color-surface);
     border: 1px solid var(--color-line);
-    border-radius: 1rem;
-    box-shadow: var(--shadow-card);
+    border-radius: 0.75rem;
+  }
+}
+
+/*
+ * CELULAR: o Safari do iPhone dá zoom automático em qualquer campo com fonte menor que 16px.
+ * Esta regra fica FORA das camadas do Tailwind de propósito: assim ela vence classes como
+ * "text-sm" e garante 16px em todo campo de texto, lista e área de texto em telas de toque
+ * (e em telas estreitas), sem desligar o zoom manual por pinça.
+ */
+@media (pointer: coarse), (max-width: 767px) {
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']),
+  select,
+  textarea {
+    font-size: 16px;
   }
 }
 
@@ -120,14 +139,13 @@ dialog {
 }
 dialog::backdrop {
   background: rgb(3 5 9 / 0.72);
-  backdrop-filter: blur(4px);
 }
 dialog[open] {
-  animation: pop-in 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: pop-in 0.16s ease-out both;
 }
 @media (max-width: 639px) {
   dialog[open].sheet {
-    animation: slide-up 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation: slide-up 0.22s ease-out both;
   }
 }
 

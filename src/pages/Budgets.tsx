@@ -130,7 +130,6 @@ function BudgetRow({
   return (
     <li className="border-t border-line px-5 py-4 first:border-0">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-        <span aria-hidden className="size-3 shrink-0 rounded-full" style={{ backgroundColor: p.category?.color ?? '#8995A8' }} />
         <p className="min-w-0 flex-1 basis-32 truncate font-medium">{p.category?.name ?? 'Categoria removida'}</p>
         {stateBadge[p.state]}
         <div className="flex">
@@ -275,7 +274,7 @@ export default function Budgets() {
       {(exceeded.length > 0 || warning.length > 0) && (
         <div className="space-y-3">
           {exceeded.length > 0 && (
-            <div role="alert" className="flex gap-3 rounded-xl border border-expense/30 bg-expense/10 p-4 text-sm">
+            <div role="alert" className="flex gap-3 rounded-lg border border-expense/40 p-4 text-sm">
               <AlertTriangle className="mt-0.5 size-5 shrink-0 text-expense" />
               <p>
                 <strong className="text-expense">Orçamento ultrapassado:</strong>{' '}
@@ -284,7 +283,7 @@ export default function Budgets() {
             </div>
           )}
           {warning.length > 0 && (
-            <div role="status" className="flex gap-3 rounded-xl border border-warn/30 bg-warn/10 p-4 text-sm">
+            <div role="status" className="flex gap-3 rounded-lg border border-warn/40 p-4 text-sm">
               <AlertTriangle className="mt-0.5 size-5 shrink-0 text-warn" />
               <p>
                 <strong className="text-warn">Perto do limite (acima de {alertPercent}%):</strong>{' '}

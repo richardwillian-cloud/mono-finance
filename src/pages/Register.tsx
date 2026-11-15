@@ -1,5 +1,4 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { MailCheck } from 'lucide-react'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Link, useNavigate } from 'react-router-dom'
@@ -37,10 +36,7 @@ export default function Register() {
   if (pendingEmail) {
     return (
       <AuthLayout title="Confirme seu e-mail">
-        <div className="rounded-2xl border border-line-strong bg-surface p-6 text-center">
-          <div className="mx-auto mb-4 grid size-14 place-items-center rounded-2xl bg-brand/15 text-brand">
-            <MailCheck className="size-7" />
-          </div>
+        <div className="surface-card p-6">
           <p className="text-sm leading-relaxed text-muted">
             Enviamos um link de confirmação para <strong className="text-fg">{pendingEmail}</strong>. Abra o e-mail,
             clique no link e depois entre na sua conta. Se não encontrar, olhe também a caixa de spam.

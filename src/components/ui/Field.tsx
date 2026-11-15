@@ -133,8 +133,8 @@ export function FieldShell({
 
 export const controlClass = (error?: string) =>
   cn(
-    'h-11 w-full rounded-xl border bg-base/60 px-3.5 text-sm text-fg placeholder:text-muted/70 transition',
-    'focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30 disabled:opacity-50',
+    'h-11 w-full rounded-lg border bg-base px-3.5 text-sm text-fg placeholder:text-muted/70 transition-colors',
+    'focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand disabled:opacity-50',
     error ? 'border-expense/60' : 'border-line-strong hover:border-white/25',
   )
 
